@@ -1,6 +1,16 @@
-# Thesis: calibration-efficient digital qubit readout
+# Calibration-Shot Budget, Temporal Compression, and Numerical Precision in Superconducting Qubit Readout
 
-Working research thesis, December 14, 2026. The user has authorized M1 implementation. Its experiment contract is frozen in [M1_EXPERIMENT.md](docs/M1_EXPERIMENT.md); the broader research questions remain hypotheses, not established findings. Completion and measured results belong in the generated M1 report.
+Research prospectus for **Resource-Constrained Qubit Readout**, December 14, 2026. The frozen first experiment is specified in [M1_EXPERIMENT.md](docs/M1_EXPERIMENT.md), with [results and uncertainty](reports/m1-20261214-v2/REPORT.md). The broader hypotheses below remain to be tested; this document is not a published paper or a claim of a completed thesis.
+
+## Abstract and technical question
+
+Superconducting-qubit dispersive readout requires a digital decision from noisy time-resolved I/Q records. Temporal processing and arithmetic precision consume controller resources, while estimation of decision weights depends on a finite set of labeled calibration shots. This project asks how those constraints interact in binary prepared-state assignment.
+
+> At fixed acquisition time, how do calibration-shot budget, temporal features, and numerical precision affect superconducting-qubit readout accuracy under memory and processing-latency limits?
+
+Let X be an N-by-2 I/Q record and c its preparation label. For calibration budget B, a temporal representation with r retained features and numerical formats b, estimate balanced assignment error E_bal(B,r,b), holding acquisition time fixed and imposing declared storage S_max and post-acquisition latency L_max. The empirical objective is to identify when additional features or bits change held-out error, and whether that boundary shifts with B. It is not a fundamental quantum lower bound.
+
+M1 supplies the native-float64 baseline at one fixed calibration allowance. Subsequent experiments must separately establish the precision/calibration interaction and mapped digital cost; chronological drift and physical feedback performance need different data and experiments.
 
 ## In plain terms
 

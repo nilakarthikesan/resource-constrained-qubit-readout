@@ -1,28 +1,28 @@
-# Qubit Readout Lab
+# Resource-Constrained Qubit Readout
 
-A proposed research tool for choosing and exporting compact digital qubit-readout classifiers under calibration and controller budgets.
+**Calibration-Shot Budget, Temporal Compression, and Numerical Precision in Superconducting Qubit Readout**
 
-**Research question:** At a fixed acquisition time, how do temporal compression and numerical precision change the calibration examples needed to reach a chosen assignment accuracy?
+> At fixed acquisition time, how do calibration-shot budget, temporal features, and numerical precision affect superconducting-qubit readout accuracy under memory and processing-latency limits?
 
-**Product goal:** A quantum-control engineer supplies labeled I/Q records and a resource budget; the tool compares credible classifiers, shows the accuracy/cost tradeoff, and exports an auditable coefficient package for a streaming digital engine.
+This project studies binary prepared-state assignment from dispersive I/Q measurement records. The objective is to characterize the empirical tradeoff between assignment error, labeled calibration data, temporal resolution and digital arithmetic cost. The research artifact is a reproducible evaluation pipeline connected to a proposed streaming readout implementation.
 
-Status: M1 implementation, December 14, 2026. The native-value QICK pipeline, five baseline comparisons and uncertainty/reporting code are implemented. No synthesis or hardware result exists. Product demand and scientific novelty remain unvalidated. The private [GitHub repository](https://github.com/nilakarthikesan/qubit-readout-lab) has [eight kickoff tasks](https://github.com/nilakarthikesan/qubit-readout-lab/issues).
+Current evidence, December 14, 2026: M1 supplies an independently written native-float64 QICK pipeline and five baseline comparisons on a fixed subset. The calibration/feature/precision sweep, integer export, RTL and synthesis remain later work. No physical hardware result or scientific novelty is established by this baseline. Repository: [nilakarthikesan/resource-constrained-qubit-readout](https://github.com/nilakarthikesan/resource-constrained-qubit-readout), with [research tasks](https://github.com/nilakarthikesan/resource-constrained-qubit-readout/issues).
 
 **Review now:** [M1 baseline report](reports/m1-20261214-v2/REPORT.md), [standalone HTML](reports/m1-20261214-v2/report.html), and [team review guide](docs/M1_TEAM_REVIEW.md). On the fixed 8,192-shot subset, the five methods reach 95.825–96.008% balanced fidelity; pointwise paired intervals against the selected boxcar all include zero. This is an offline subset baseline, not a resolved superiority, drift, quantization or hardware result. A second run reproduced the models and numerical metrics exactly.
 
-## Start here
+## Review the research
 
-1. [Thesis and research direction](THESIS.md)
-2. [Product and first-user workflow](docs/PRODUCT.md)
-3. [Proposed team responsibilities](docs/TEAM.md)
-4. [Milestones and initial task backlog](docs/ROADMAP.md)
-5. [Public data and prior work](docs/DATA_AND_PRIOR_WORK.md)
-6. [Evaluation contract](docs/EVALUATION.md)
-7. [Proposed software/hardware boundary](docs/ARCHITECTURE.md)
-8. [Frozen M1 experiment](docs/M1_EXPERIMENT.md) and [machine-readable configuration](configs/m1.json)
-9. [Where Lean/formal verification fits](docs/FORMAL_VERIFICATION.md)
+| Read in this order | Contents |
+|---|---|
+| **[Thesis and research question](THESIS.md)** | Problem formulation, hypotheses, prior work, contribution criteria and evidence limits |
+| **[Documentation index](docs/README.md)** | Complete guide to methods, architecture, data, software, team roles and roadmap |
+| **[Frozen M1 experiment](docs/M1_EXPERIMENT.md)** | Acquisition boundary, sampling, FIT/SELECTION/TEST partitions and statistical endpoints |
+| **[M1 results](reports/m1-20261214-v2/REPORT.md)** | Held-out comparison, class errors, uncertainty and provenance |
+| **[Team review guide](docs/M1_TEAM_REVIEW.md)** | Reviewer questions and decisions before the next experiment |
 
-## Run M1
+The [machine-readable configuration](configs/m1.json) fixes the exact M1 settings. The [evaluation contract](docs/EVALUATION.md) separates this baseline from later research claims.
+
+## Reproduce M1
 
 Python 3.9+ and NumPy are sufficient; no upstream research notebook is executed. The recorded M1 environment uses Python 3.9.6 / NumPy 1.23.5 (`requirements-lock.txt`). A fresh environment can install the package with `python3 -m pip install -e .`; the commands below also run directly from the source tree.
 
@@ -32,19 +32,21 @@ PYTHONPATH=src python3 -m qubit_readout_lab prepare --config configs/m1.json --c
 PYTHONPATH=src python3 -m qubit_readout_lab run --config configs/m1.json --cache data/qick --output reports/m1-review
 ```
 
-Preparation downloads the two complete label files (~8 MB) and 28 fixed waveform ranges (~252 MB), retaining immutable source row IDs, HTTP range identities and SHA-256 hashes. Full waveform-file MD5s remain unverified. The cache stays outside Git. `run` freezes FIT/SELECTION models before loading TEST and refuses to overwrite a scored output directory. It produces Markdown/HTML reports, aggregate metrics, split/source manifests, a selection audit and frozen **floating-point** models; these are not integer/RTL exports.
+The Python import path `qubit_readout_lab` remains unchanged for compatibility with the frozen M1 source and reproduction commands.
 
-## First build
+Preparation downloads the two complete label files (~8 MB) and 28 fixed waveform ranges (~252 MB), retaining immutable source row IDs, HTTP range identities and SHA-256 hashes. Full waveform-file MD5s remain unverified. The cache stays outside Git. `run` freezes FIT/SELECTION models before loading TEST and refuses to overwrite a scored output directory. It produces Markdown/HTML reports, aggregate metrics, split/source manifests, a selection audit and frozen **floating-point** models; these are not integer/RTL exports. GitHub displays HTML source; open the local or downloaded HTML file to view the rendered standalone report.
 
-The first version is a local benchmark and report, followed by coefficient export and a bit-accurate model. It uses the [public QICK/hls4ml I/Q dataset](https://zenodo.org/records/14427490). It compares optimized-window boxcar, matched filtering, regularized covariance-aware linear discrimination and a documented TPP reproduction, on the same held-out shots. We vary calibration-set size, a small number of contiguous temporal bins and numerical precision.
+## Subsequent research
+
+M1 compares full/reference/selected boxcar, matched filtering and selected binned shrinkage LDA on the [public QICK/hls4ml I/Q dataset](https://zenodo.org/records/14427490). The selected 32-bin model uses shrinkage 1.0; M1 does not demonstrate an advantage from learned covariance structure. A later study will freeze calibration-size, temporal-feature and numerical-precision sweeps, with a new evaluation partition excluding exposed M1 TEST IDs. A TPP reproduction must resolve its documented decision/solver conventions before comparison.
 
 Later, a streaming SystemVerilog engine consumes the same coefficients and test vectors. Actual controller integration and repeated-session calibration are separate milestones requiring appropriate access/data.
 
 The first artifact is classical digital electronics and software around a quantum measurement. The public data are real recorded signals; replaying them is an offline experiment, not a new physical qubit or hardware validation.
 
-## What is potentially ours
+## Contribution criteria
 
-The product contribution is a dependable path from a lab's labeled records and constraints to a reproducible design decision and numerical handoff. The research contribution would be a supported, narrowly scoped result about how calibration size, feature count and precision interact. Existing work already establishes quantized FPGA readout and compact temporal preprocessing. We will report a negative result if strong simple baselines suffice.
+A scientific contribution requires a supported result about how calibration size, temporal features and precision interact against strong prior baselines, with complete label/resource accounting. Existing work already establishes quantized FPGA readout and compact temporal preprocessing. A negative result remains informative if additional complexity is unsupported. The companion software's [product hypothesis](docs/PRODUCT.md), [proposed team roles](docs/TEAM.md), [architecture](docs/ARCHITECTURE.md) and [roadmap](docs/ROADMAP.md) are documented separately.
 
 Raw data, third-party research source archives, employer material, credentials and personal/application documents do not belong in this repository. Dataset and dependency licenses are tracked separately. No project-wide redistribution license has been selected yet.
 
