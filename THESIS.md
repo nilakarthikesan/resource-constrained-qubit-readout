@@ -1,6 +1,6 @@
 # Thesis: calibration-efficient digital qubit readout
 
-Working research thesis, December 14, 2026. These are questions and hypotheses to test, not established findings.
+Working research thesis, December 14, 2026. The user has authorized M1 implementation. Its experiment contract is frozen in [M1_EXPERIMENT.md](docs/M1_EXPERIMENT.md); the broader research questions remain hypotheses, not established findings. Completion and measured results belong in the generated M1 report.
 
 ## In plain terms
 
@@ -36,7 +36,7 @@ The software ingests labeled temporal I/Q, freezes train/validation/test identit
 
 A bit-accurate integer model defines what those coefficients mean. A later streaming SystemVerilog block implements the same score with explicit framing, overflow behavior and atomic coefficient updates. Target-specific synthesis follows a validated reference; real FPGA/qubit deployment follows appropriate access and integration work.
 
-The first end-to-end milestone is modest: one public data adapter, optimized boxcar and a regularized linear discriminator, a sealed evaluation split, one report, then one exact integer export/replay path. Other baselines and sweeps expand that path. A broad dashboard, new neural architecture and automatic calibration service are not prerequisites.
+The authorized M1 milestone is one public data adapter and a floating-point subset report at a fixed deadline and calibration budget. It compares full-window, fixed-reference-window and optimized-window boxcar, mean-difference matched filtering, and selected binned shrinkage LDA. It freezes source rows, FIT/SELECTION/test identities and statistical endpoints before final scoring. M1 does not implement quantization, integer export, RTL or a neural model, and cannot conclude the joint research thesis. Those belong to later milestones.
 
 ## What would be beyond prior work?
 
@@ -52,15 +52,19 @@ We have not established that the complete proposed study is new. The initial art
 
 ## Scope and evidence limits
 
-Start with binary prepared-state assignment, one readout channel, one acquisition duration, contiguous I/Q bin sums and linear decision rules. Optimize the boxcar's window; include matched filtering, regularized covariance-aware discrimination and a TPP reproduction with documented code/paper convention differences. Binary affine TPP and covariance-aware LDA may be equivalent under matched conventions and must not be counted as separate innovations. A compact published neural comparison is required before claiming architectural superiority.
+Start with binary prepared-state assignment, one readout channel, one acquisition deadline, contiguous I/Q bin sums and linear decision rules. M1 uses the first 500 released sample pairs in native float64 and a fixed 1,024 calibration labels per class: 768 FIT and 256 SELECTION. Its reference window is pairs [100,500), retaining 400 pairs; acquisition still reaches pair 500. The paper's approximate 3.25 ns pair interval gives a nominal 1.625 μs deadline. Keep pair counts authoritative. The complete frozen settings are in [M1_EXPERIMENT.md](docs/M1_EXPERIMENT.md).
 
-The [public release](https://zenodo.org/records/14427490) is reachable and its array headers have been inspected. Full integrity checks, label statistics and native signedness/scale mapping are pending. No verified chronological session/calibration metadata accompanies the four inspected arrays. Therefore this release supports a proposed static-data study; it does not establish whether refresh helps under measured drift. Synthetic gain/phase perturbations remain synthetic.
+A later TPP reproduction must document code/paper decision and solver differences. Binary affine TPP and covariance-aware LDA may be equivalent under matched conventions and must not be counted as separate innovations. A compact published neural comparison is required before claiming architectural superiority.
+
+The [public release](https://zenodo.org/records/14427490) contains 770 interleaved I/Q pairs per row, supported by its headers and the pinned preprocessing notebook. Native signed float64 values can be preserved for offline comparison; conversion to an unsigned hardware encoding or physical voltage remains unresolved. M1 verifies complete label-file MD5s and individual waveform-range SHA-256 hashes. It cannot verify complete waveform-file MD5s from a subset. No verified chronological session/calibration metadata accompanies the four arrays. The release supports a static-data subset study, not evidence that refresh helps under measured drift. Synthetic gain/phase perturbations remain synthetic.
 
 No claim about QND measurement, physical backaction, active-reset benefit, universal optimality, other devices, quantum computational advantage or physical hardware performance follows from offline replay. Preparation labels may include preparation error. Synthesis is an implementation estimate; hardware validation requires actual measured deployment.
 
 ## What would count as success or failure?
 
-First, reproduce strong baseline behavior without leakage. Then freeze a practical tolerance before final scoring; the planning default is no more than 0.5 percentage-point balanced-error degradation for a material saving in coefficient/configuration storage or calibration shots. A proposed saving threshold is 25% storage or 20% calibration labels; these are project choices requiring review, not established standards.
+M1 succeeds by producing an auditable subset comparison without leakage; it does not require a model to beat boxcar. Selection cannot change after test outcomes are inspected. Necessary amendments must be logged and produce a new frozen configuration hash, with any resulting test exposure disclosed.
+
+For M2, the planning practical margin is no more than 0.5 percentage-point balanced-error degradation for a material saving in coefficient/configuration storage or calibration shots. Proposed saving thresholds are 25% storage or 20% calibration labels. These are project choices to freeze for M2 before scoring, not M1 pass/fail thresholds or established standards.
 
 Require paired comparisons on untouched test shots and confidence bounds that resolve the chosen margin. Charge window/threshold selection, feature preprocessing, both coefficient banks, calibration/validation labels and update costs. Keep an analytic resource estimate distinct from a mapped or measured resource saving. Statistical uncertainty from one capture does not establish across-session generalization.
 
@@ -70,4 +74,4 @@ If optimized boxcar or well-regularized linear baselines dominate, the research 
 
 After the static benchmark and digital handoff work, test portability on another licensed dataset and seek qualified quantum-measurement review. With agreed access to ordered repeated captures, extend the question to fixed versus periodic calibration under equal labeled-shot and downtime budgets. Only after that should a causal refresh trigger be tested.
 
-The intended product becomes a lab-facing design and deployment aid: evaluate a lab's own records, select an affordable configuration, export it reliably, then eventually monitor when its assumptions stop holding. Customer demand, willingness to adopt and physical integration feasibility remain hypotheses for product discovery. This repository starts with the thesis and artifact specification before implementation.
+The intended product becomes a lab-facing design and deployment aid: evaluate a lab's own records, select an affordable configuration, export it reliably, then eventually monitor when its assumptions stop holding. Customer demand, willingness to adopt and physical integration feasibility remain hypotheses for product discovery. The thesis and artifact specification precede the now-authorized M1 implementation.

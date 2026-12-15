@@ -1,39 +1,27 @@
 # Evaluation contract
 
-Proposed specification; no experiments have run.
+M1 implementation is authorized. Its frozen settings are specified in [M1_EXPERIMENT.md](M1_EXPERIMENT.md). This document separates that initial artifact from the later joint research study; it does not report measured outcomes.
 
-## Inputs and holdouts
+## M1: fixed floating-point subset comparison
 
-Use immutable source files and shot IDs. The public release has a 900,000-row training array and 100,000-row test array, each row containing 1,540 real entries, interpreted as 770 interleaved I/Q pairs subject to adapter verification. Preserve numeric values; negative sample prefixes were observed even though paper interface wording refers to unsigned fields. Do not silently cast the data to unsigned.
+Use the official QICK train/test files with immutable source row IDs. Preserve native signed float64 values, interpreting each row as 770 interleaved I/Q pairs using the pinned notebook convention. All primary methods use only pairs [0,500). The nominal 3.25 ns pair period is a paper approximation, not independently verified capture timing.
 
-Create development/validation partitions inside the released training set. Keep the released test set sealed until configurations and endpoints are fixed. Check duplicates, missing/invalid values, label mapping and class counts. Report the split's unknown session independence; a row index or file name is not a timestamp. Fit all normalization, windows, covariance/shrinkage and thresholds from allowed calibration/development records.
+Select source blocks before waveform inspection using data seed 20261214. Verify full label-file MD5s and acquired waveform-range SHA-256 hashes. Full waveform checksums remain unverified. The result is a subset benchmark, not an exact full-paper reproduction. Check finite values, labels, counts and duplicates; unknown session independence and temporal dependence remain limitations.
 
-Calibration-set sizes mean examples **per prepared state**; all methods use the same selected IDs. Charge labels used for selection/validation as well as fitting. Report one-time development labels separately from per-configuration operational calibration. Learning curves on subsampled calibration data do not measure device refresh.
+Each class contributes 768 FIT and 256 SELECTION labels, totaling 1,024 calibration labels per class. All fitted means, covariance matrices, weights and midpoint thresholds use FIT only. SELECTION chooses among the declared candidates using balanced error and deterministic simpler tie breaks. Do not refit afterward. The untouched test set contains 4,096 examples per class.
 
-## Baselines and small sweep
+Compare full [0,500), reference [100,500) and optimized-window boxcar, mean-difference matched filtering, and binned pooled shrinkage LDA. Boxcar uses a two-dimensional I/Q sum with shrinkage 0.1. The reference window matches the published indices, not every published classifier convention. The optimized window has 30 candidates. LDA has eight candidates: bins {8,32} × shrinkage {0.01,0.1,0.5,1}. Exact scores, window grids and selection rules are in the M1 contract.
 
-Required: full-window diagnostic boxcar; optimized-start/length boxcar; mean-difference matched filter; pooled-covariance regularized linear discriminator with shrinkage/diagonal fallback; original TPP with exact decision/bias/solver conventions; quantized variants. Test whether binary linear formulations are equivalent rather than counting duplicate classifiers as independent gains.
+Primary endpoint is balanced assignment error against preparation labels, accompanied by per-class errors and confusion counts. Report paired stratified bootstrap differences relative to selected optimized boxcar using seed 20261215 and 10,000 resamples, with 95% conditional iid intervals. Report per-class Wilson intervals. These intervals cannot establish across-session generalization or account for unknown temporal correlations. No test-driven configuration changes are permitted. Log amendments and regenerate the frozen configuration hash; disclose test exposure.
 
-An optimized boxcar must use the same label budget and holdout rules as other models. A frozen FIR plus uniform sum is a useful negative control because its effective weights can collapse to a scaled boxcar with edge corrections. Model reconstruction quality is not the assignment endpoint.
+M1 has no required winning model, quantization, RTL, neural comparison or joint-tradeoff conclusion. Analytical coefficient storage and host computation can be reported with their scope; they are not mapped hardware savings or physical latency measurements.
 
-First establish floating-point baselines at one fixed duration/calibration budget. Then sweep coefficient widths {8,12,16} and bin counts {8,32,N}, clipped to N. Each bin retains I and Q; use sums so no runtime division is hidden. Next vary calibration shots {64,256,1024} per state if data support it. Preserve native input precision initially and use conservative full-width accumulators; input/accumulator reduction is a separate ablation. Freeze concrete values before final scoring.
+## M2 and later: joint precision/resource/calibration study
 
-Before claiming superiority over published readout architectures, add a compact published neural baseline on the same shots and target. QICK's documented ternary network is a candidate. LUNA's unavailable implementation and ambiguous subset/settings prevent an exact-reproduction promise; any independently implemented approximation must be labeled.
+After M1, freeze a new protocol for calibration-budget learning curves, numerical widths and temporal features. Count FIT and selection labels, one-time development labels, preprocessing, configuration storage and update costs. Include strong linear/TPP conventions without counting equivalent binary affine formulations as separate innovations. A compact published neural baseline is required before architectural-superiority claims.
 
-## Endpoints and fair cost
+The planning practical margin is 0.5 percentage-point balanced-error degradation with at least 25% lower coefficient/configuration storage or 20% fewer calibration labels. These are proposed M2 criteria, to freeze before its final scoring. A nonsignificant difference alone does not establish equivalence. Keep negative or unresolved findings.
 
-Primary endpoint: balanced error = mean of the two conditional assignment-error rates. Also report both class errors, class counts, confusion matrix and paired differences. Prepared-state commands are not assumed perfect quantum-state ground truth.
+Separate acquisition duration, last-sample-to-output latency and external feedback delay. Label resource evidence as analytic, bit-model, RTL simulation, synthesis or physical measurement. Reduced coefficient bits do not automatically remove a DSP, save a cycle or reduce total controller power. Hardware comparisons require the same target, toolchain, clock and throughput constraints.
 
-Use paired resampling on shared test shots, respecting known blocks/sessions. With only one capture and unknown correlations, report conditional uncertainty and its limits. Overlapping splits are not independent experimental sessions. Equivalence requires a confidence bound within the predeclared margin; a nonsignificant difference is insufficient.
-
-Show the frontier of error versus calibration labels, total live storage and processing cost. Include preprocessing, two coefficient banks, bias/configuration/CRC fields, FIFOs and accumulators. Track host fit time/memory, transfer bytes, saturation/overflow and integer/float disagreement. Reduced bits do not necessarily save a physical DSP or clock cycle.
-
-Separate acquisition time, last-sample-to-output latency and any external feedback delay. Never compare post-acquisition latency with another system's total measurement time. Hardware comparisons require the same target/toolchain/clock/throughput constraints. Mark every resource entry `analytic`, `bit-model`, `RTL-simulation`, `synthesis` or `physical-measurement`.
-
-## Reproduction and decision gates
-
-No downloaded research code is approved for execution by the repository's existence. Inspect dependencies and licenses before use; independently implement published mathematics where code permissions are unresolved. The deposited TPP analytic wrapper fits statistics before its split and its absolute-score map differs from the paper's common map. Explicit train-only fitting and separately named legacy conventions are required; this observation does not establish flaws in every published result.
-
-Planning thresholds: at most 0.5 percentage-point error degradation with at least 25% lower coefficient/configuration storage or 20% fewer calibration labels. Confirm these choices before scoring. Require confidence bounds, equal budgets and a changed feasible joint frontier. If strong baselines dominate, retain the negative result. Scientific novelty remains a separate literature/evidence assessment.
-
-Real drift/refresh evaluation stays blocked without licensed temporal I/Q, trustworthy order and elapsed time, control/configuration histories and calibration events. Injected perturbations and model-generated trajectories must carry their own evidence labels. Offline replay cannot establish closed-loop physical behavior.
+Real drift/refresh evaluation needs licensed temporal I/Q with trustworthy order, elapsed time, configuration histories and calibration events. Static subsampling does not measure refresh. Synthetic perturbations, offline replay, synthesis and physical deployment each establish different evidence. None alone proves closed-loop quantum behavior.

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qubit-readout-lab"
+version = "0.1.0"
+description = "Reproducible offline qubit-readout baseline comparisons"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23,<3"]
+
+[project.scripts]
+qubit-readout-lab = "qubit_readout_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -6,7 +6,7 @@ A proposed research tool for choosing and exporting compact digital qubit-readou
 
 **Product goal:** A quantum-control engineer supplies labeled I/Q records and a resource budget; the tool compares credible classifiers, shows the accuracy/cost tradeoff, and exports an auditable coefficient package for a streaming digital engine.
 
-Status: thesis and project specification, December 14, 2026. No benchmark, implementation, synthesis or hardware result yet. Product demand and scientific novelty are unvalidated. The private [GitHub repository](https://github.com/nilakarthikesan/qubit-readout-lab) has [eight unassigned kickoff tasks](https://github.com/nilakarthikesan/qubit-readout-lab/issues).
+Status: M1 implementation, December 14, 2026. The native-value QICK pipeline, five baseline comparisons and uncertainty/reporting code are implemented. No synthesis or hardware result exists. Product demand and scientific novelty remain unvalidated. The private [GitHub repository](https://github.com/nilakarthikesan/qubit-readout-lab) has [eight kickoff tasks](https://github.com/nilakarthikesan/qubit-readout-lab/issues).
 
 ## Start here
 
@@ -17,6 +17,20 @@ Status: thesis and project specification, December 14, 2026. No benchmark, imple
 5. [Public data and prior work](docs/DATA_AND_PRIOR_WORK.md)
 6. [Evaluation contract](docs/EVALUATION.md)
 7. [Proposed software/hardware boundary](docs/ARCHITECTURE.md)
+8. [Frozen M1 experiment](docs/M1_EXPERIMENT.md) and [machine-readable configuration](configs/m1.json)
+9. [Where Lean/formal verification fits](docs/FORMAL_VERIFICATION.md)
+
+## Run M1
+
+Python 3.9+ and NumPy are sufficient; no upstream research notebook is executed. The recorded M1 environment uses Python 3.9.6 / NumPy 1.23.5 (`requirements-lock.txt`). A fresh environment can install the package with `python3 -m pip install -e .`; the commands below also run directly from the source tree.
+
+```sh
+PYTHONPATH=src python3 -W error -m unittest discover -s tests -v
+PYTHONPATH=src python3 -m qubit_readout_lab prepare --config configs/m1.json --cache data/qick
+PYTHONPATH=src python3 -m qubit_readout_lab run --config configs/m1.json --cache data/qick --output reports/m1-review
+```
+
+Preparation downloads the two complete label files (~8 MB) and 28 fixed waveform ranges (~252 MB), retaining immutable source row IDs, HTTP range identities and SHA-256 hashes. Full waveform-file MD5s remain unverified. The cache stays outside Git. `run` freezes FIT/SELECTION models before loading TEST and refuses to overwrite a scored output directory. It produces Markdown/HTML reports, aggregate metrics, split/source manifests, a selection audit and frozen **floating-point** models; these are not integer/RTL exports.
 
 ## First build
 
