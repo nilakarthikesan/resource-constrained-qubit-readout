@@ -8,17 +8,6 @@ On 8,192 held-out shots (4,096 per prepared class), five baselines achieve 95.82
 
 The LDA selection chooses 32 bins and shrinkage 1.0 (isotropic covariance). Its extra coefficients do not show a resolved benefit here. Class-1 preparation-assignment errors are about twice class-0 errors. Do not attribute that asymmetry to a physical mechanism without supporting metadata/review.
 
-## Review responsibilities to accept
-
-| Proposed reviewer | Concrete review question |
-|---|---|
-| Nila | Are the labels, source IDs, calibration/selection accounting and claim limits correct? Is a future experiment meaningfully different from this baseline? |
-| Shaurya | Are bin sums and direct sample weights the same intended statistic? What widths, two-bank state, buffering and target constraints must be fixed before integer export? |
-| Jordyn | Are missing/incorrect data, rejected ranges, duplicate records, stale packages and output faults visible? Which failures should block versus flag a run? |
-| Chris | Can another contributor regenerate the report with the stated environment/commands? Are source/config/model hashes enough to trace every metric and failure? |
-| Samuel | Does this report help a readout engineer make a real choice? Which additional output would change that decision, and what evidence would test demand? |
-| Quantum-measurement reviewer, still open | Are the preparation-label interpretation, acquisition boundary and exclusions appropriate? What metadata is needed before physical claims? |
-
 ## Decisions before M2
 
 1. Agree the user decision the next artifact should support, and accept task ownership.
