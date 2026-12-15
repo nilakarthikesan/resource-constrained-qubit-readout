@@ -6,7 +6,7 @@ A proposed research tool for choosing and exporting compact digital qubit-readou
 
 **Product goal:** A quantum-control engineer supplies labeled I/Q records and a resource budget; the tool compares credible classifiers, shows the accuracy/cost tradeoff, and exports an auditable coefficient package for a streaming digital engine.
 
-Status: thesis and project specification, December 14, 2026. No benchmark, implementation, synthesis or hardware result yet. Product demand and scientific novelty are unvalidated.
+Status: thesis and project specification, December 14, 2026. No benchmark, implementation, synthesis or hardware result yet. Product demand and scientific novelty are unvalidated. The private [GitHub repository](https://github.com/nilakarthikesan/qubit-readout-lab) has [eight unassigned kickoff tasks](https://github.com/nilakarthikesan/qubit-readout-lab/issues).
 
 ## Start here
 
