@@ -1,0 +1,45 @@
+# Local environments, dependencies and tools
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# Credentials and personal/local material
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+secrets*.json
+private/
+local/
+
+# Data and generated experiments stay out of Git
+data/
+datasets/
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+outputs/
+runs/
+artifacts/
+checkpoints/
+
+# Vendor build/simulation output
+build/
+dist/
+*.vcd
+*.fst
+*.bit
+*.dcp
+.Xil/
+vivado*.log
+vivado*.jou
