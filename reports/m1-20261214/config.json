@@ -1,0 +1,64 @@
+{
+  "acquisition_pairs": 500,
+  "bootstrap": {
+    "confidence": 0.95,
+    "resamples": 10000,
+    "seed": 20261215
+  },
+  "boxcar_ends": [
+    250,
+    300,
+    350,
+    400,
+    450,
+    500
+  ],
+  "boxcar_shrinkage": 0.1,
+  "boxcar_starts": [
+    0,
+    50,
+    100,
+    150,
+    200
+  ],
+  "claims_excluded": [
+    "measured drift",
+    "hardware validation",
+    "full-paper reproduction",
+    "quantization results",
+    "scientific novelty"
+  ],
+  "dataset_record": "https://zenodo.org/records/14427490",
+  "evidence_kind": "offline_experimental_record_subset",
+  "experiment_id": "qick-m1-native-float-v1",
+  "fit_per_class": 768,
+  "lda_bins": [
+    8,
+    32
+  ],
+  "lda_shrinkage": [
+    0.01,
+    0.1,
+    0.5,
+    1.0
+  ],
+  "pair_period_ns_nominal": 3.25,
+  "reference_window": [
+    100,
+    500
+  ],
+  "schema_version": 1,
+  "seed": 20261214,
+  "selection_per_class": 256,
+  "test_cache": {
+    "block_rows": 1024,
+    "n_blocks": 12
+  },
+  "test_per_class": 4096,
+  "test_policy": "select models using FIT and SELECTION only; no refit; evaluate TEST once",
+  "timing_status": "paper approximation; pair counts authoritative",
+  "training_cache": {
+    "block_rows": 512,
+    "n_blocks": 16
+  }
+}

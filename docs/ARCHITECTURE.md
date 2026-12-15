@@ -1,6 +1,6 @@
 # Proposed artifact and interfaces
 
-Specification only. No engine or firmware exists yet.
+The first native-float data/fit/select/report slice is implemented in `src/qubit_readout_lab/`; see [M1 results](../reports/m1-20261214-v2/REPORT.md). The integer package, bit-accurate engine, RTL and firmware below remain proposed interfaces.
 
 ```mermaid
 flowchart LR

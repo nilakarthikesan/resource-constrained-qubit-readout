@@ -8,6 +8,8 @@ A proposed research tool for choosing and exporting compact digital qubit-readou
 
 Status: M1 implementation, December 14, 2026. The native-value QICK pipeline, five baseline comparisons and uncertainty/reporting code are implemented. No synthesis or hardware result exists. Product demand and scientific novelty remain unvalidated. The private [GitHub repository](https://github.com/nilakarthikesan/qubit-readout-lab) has [eight kickoff tasks](https://github.com/nilakarthikesan/qubit-readout-lab/issues).
 
+**Review now:** [M1 baseline report](reports/m1-20261214-v2/REPORT.md), [standalone HTML](reports/m1-20261214-v2/report.html), and [team review guide](docs/M1_TEAM_REVIEW.md). On the fixed 8,192-shot subset, the five methods reach 95.825–96.008% balanced fidelity; pointwise paired intervals against the selected boxcar all include zero. This is an offline subset baseline, not a resolved superiority, drift, quantization or hardware result. A second run reproduced the models and numerical metrics exactly.
+
 ## Start here
 
 1. [Thesis and research direction](THESIS.md)

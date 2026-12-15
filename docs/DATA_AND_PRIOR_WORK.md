@@ -1,6 +1,6 @@
 # Data and prior-work boundary
 
-Audit carried forward from a read-only source inspection, December 14, 2026. No dataset computation or downloaded research-code execution has occurred.
+Audit begun with read-only source inspection, December 14, 2026; updated after the authorized M1 native-value pipeline. Independently written baseline code has now run on the documented subset. No downloaded upstream research code has been executed.
 
 ## Primary public data
 
@@ -13,7 +13,7 @@ Audit carried forward from a read-only source inspection, December 14, 2026. No 
 | 0528_y_train_0_770.npy | (900000,) float64 | 6e88a8afc3c75d45942f12a1350250eb |
 | 0528_y_test_0_770.npy | (100000,) float64 | 74f5f7ddd92fa414ef518ee7dba4f1b6 |
 
-Total listed bytes: 12,328,000,512. Full bytes/checksums are not locally verified. The format/primary workflow support 770 interleaved I/Q pairs per feature row. Full values, labels, duplicates and exact raw-file-to-release mapping remain unchecked. The repository's older data README gives other shapes and sampling timing; do not substitute it for the release contract. Signedness/packing/scale need confirmation before integer export.
+Total listed bytes: 12,328,000,512. M1 downloaded and verified both complete label files against these MD5s, plus 28 exact waveform ranges totaling 252,313,600 bytes; the full waveform-file MD5s remain unverified. The 10,240 role records are finite, integer-valued native float64 with no exact duplicate first-500-pair records across roles. Selected values span −4,526 to +4,596. These observations do not identify physical volts or ADC packing. The format/primary workflow support 770 interleaved I/Q pairs per feature row. Original raw-file-to-release mapping remains unproved. The older data README describes different shapes/timing; preserve native numeric values and keep signedness/packing/scale conversion gated before integer export. See [integrity evidence](../reports/m1-20261214-v2/data-integrity.json).
 
 There are no timestamp/session/calibration sidecars among the four release files. A historical notebook concatenates raw files and splits a row prefix, but does not preserve sufficient source mapping to establish chronology for this release. Filenames and row order alone do not demonstrate longitudinal drift. This dataset enables a proposed **static capture** benchmark and calibration-shot subsampling; not measured refresh-policy evaluation.
 

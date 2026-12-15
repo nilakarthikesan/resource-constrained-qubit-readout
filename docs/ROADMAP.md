@@ -4,11 +4,11 @@ Proposed sequence, not calendar or participation commitments. Start with a small
 
 ## M0 — thesis, product and contracts
 
-Deliverables: this thesis, intended-user workflow, evidence boundaries, evaluation contract, team map and initial issues. Exit: agree which design decision the first report must support; choose the fixed acquisition/sample contract and a practical error/resource margin before test scoring. Current state: documents drafted; team/scope review pending.
+Deliverables: thesis, intended-user workflow, evidence boundaries, evaluation contract, team map and initial issues. Current state: user authorized M1; its experiment contract/configuration are frozen in [M1_EXPERIMENT](M1_EXPERIMENT.md). Team acceptance/participation and product workflow validation remain open. Practical research margins are deferred to M2 rather than used as an accuracy-win condition for M1.
 
 ## M1 — trusted data and floating-point baseline report
 
-Deliverables: immutable data manifest and independently written adapter; integrity/label/duplicate report; sealed split IDs; optimized boxcar and regularized covariance-aware linear baseline; paired error report at one fixed calibration budget. Expand matched-filter/TPP reproduction only with exact conventions and train-only fitting. Exit: no unexplained data conversion or leakage; useful limiting controls reproduce. No 12 GB download until disk/allocation and partial-subset plan are decided.
+Completed: independently written native-value adapter; exact fixed subset/source/split manifests; whole-label MD5 and waveform-range SHA-256 verification; finite/duplicate checks; full/reference/selected boxcar, matched filter and selected binned shrinkage LDA; paired report at one calibration allowance; 38 software tests; exact numerical reproduction. [Results](../reports/m1-20261214-v2/REPORT.md). Full waveform checksums, hardware encoding and session independence remain unresolved. TPP reproduction, quantization and RTL are not claimed. The bounded download uses ~260 MB including labels instead of the full 12.3 GB.
 
 ## M2 — bounded joint study and integer handoff
 
@@ -35,4 +35,4 @@ After workflow validation and agreed access: another licensed dataset; a qualifi
 | [T07](https://github.com/nilakarthikesan/qubit-readout-lab/issues/7) | Reproducible experiment runner — Chris with Nila | Manifest-driven runs, environment provenance, isolated outputs and a report another contributor can regenerate | T01/T03 |
 | [T08](https://github.com/nilakarthikesan/qubit-readout-lab/issues/8) | Quantum-method review checklist — Nila | Questions about initial/prepared labels, sampling boundary, physics assumptions and valid claims; reviewer role still open | None |
 
-Only T01/T02/T05-draft/T06-draft/T08 are appropriate kickoff work before implementing the data and algorithm path. T04 and T07 are scoped future tasks, not implemented deliverables. The team should accept small tasks and record actual contributions before adding schedules or additional features.
+T01, the bounded native-value portion of T03, and the M1 baseline portion of T04 are now implemented with agent assistance under Nila's direction; this does not imply the proposed human owners did the work. T07 has an initial manifest-driven CLI/report implementation, while Chris's acceptance and requirements review remain open. T02/T05/T06/T08 are still proposed review/product work. The team should accept small tasks and record actual contributions before adding schedules or additional features.

@@ -1,0 +1,15 @@
+{
+  "check": "same-configuration cached-data reproducibility; no model or setting changes",
+  "matched_fields": {
+    "config_sha256": true,
+    "models_sha256": true,
+    "source_plan_sha256": true,
+    "source_evidence_sha256": true,
+    "comparison": true,
+    "frozen_models": true,
+    "analytic_cost": true
+  },
+  "timestamp_and_wall_time_comparison": "excluded by design",
+  "conditional_metrics_reproduced_exactly": true,
+  "code_sha256_match": true
+}

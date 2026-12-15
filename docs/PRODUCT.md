@@ -1,6 +1,6 @@
 # Qubit Readout Lab
 
-Qubit Readout Lab is a proposed local-first workbench for selecting a qubit-readout classifier under limited calibration data, memory and decision time. It takes labeled, time-resolved I/Q records, compares defensible alternatives, and prepares a documented handoff to digital readout electronics. This document defines the product direction before implementation. No working application, accuracy improvement, customer demand or hardware result is established yet.
+Qubit Readout Lab is a proposed local-first workbench for selecting a qubit-readout classifier under limited calibration data, memory and decision time. It takes labeled, time-resolved I/Q records, compares defensible alternatives, and prepares a documented handoff to digital readout electronics. M1 now supplies a working CLI pipeline and [real-record baseline report](../reports/m1-20261214-v2/REPORT.md). Product demand, a resolved accuracy improvement and physical hardware performance remain unestablished.
 
 The immediate goal is a trustworthy decision: **which simple readout method should a researcher use for these records and this budget?** A useful answer can be an optimized boxcar. The product does not depend on inventing a new classifier or showing that a complicated method wins.
 

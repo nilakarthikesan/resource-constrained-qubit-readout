@@ -1,0 +1,61 @@
+{
+  "duplicate_scope": "exact numeric equality over the selected first acquisition_pairs I/Q pairs; no near-duplicate or session-independence guarantee",
+  "exact_duplicate_acquisition_records": [],
+  "roles": {
+    "fit": {
+      "class_counts": {
+        "0": 768,
+        "1": 768
+      },
+      "finite": true,
+      "integer_valued": true,
+      "max": 4120.0,
+      "min": -3750.0,
+      "shape": [
+        1536,
+        500,
+        2
+      ],
+      "shots": 1536,
+      "source_row_ids_sha256": "13128a089191574dd4051f02af19fe621c5d09ee5f7e491e0644471a2abf9350",
+      "unique_records": 1536
+    },
+    "selection": {
+      "class_counts": {
+        "0": 256,
+        "1": 256
+      },
+      "finite": true,
+      "integer_valued": true,
+      "max": 4193.0,
+      "min": -3779.0,
+      "shape": [
+        512,
+        500,
+        2
+      ],
+      "shots": 512,
+      "source_row_ids_sha256": "bf7886c8250a239563bb11f9d91a51a3a5d0c5262a35448a97d177145d401982",
+      "unique_records": 512
+    },
+    "test": {
+      "class_counts": {
+        "0": 4096,
+        "1": 4096
+      },
+      "finite": true,
+      "integer_valued": true,
+      "max": 4596.0,
+      "min": -4526.0,
+      "shape": [
+        8192,
+        500,
+        2
+      ],
+      "shots": 8192,
+      "source_row_ids_sha256": "2b200b943793110f2d8d4fb62986a47d3bf3e45644c1075985a6c4bad8b5dc77",
+      "unique_records": 8192
+    }
+  },
+  "session_independence": "unknown"
+}

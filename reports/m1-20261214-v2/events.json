@@ -1,0 +1,19 @@
+[
+  {
+    "at_utc": "2026-12-15T03:21:07.159018+00:00",
+    "stage": "started"
+  },
+  {
+    "at_utc": "2026-12-15T03:21:07.472424+00:00",
+    "models_sha256": "acc69f168ff74619ebc81b9ac14a1c8799cd64eb69a47c4ab9435efd78805204",
+    "stage": "models_frozen_before_test_load"
+  },
+  {
+    "at_utc": "2026-12-15T03:21:07.606085+00:00",
+    "stage": "test_loaded"
+  },
+  {
+    "at_utc": "2026-12-15T03:21:07.724689+00:00",
+    "stage": "scored"
+  }
+]
