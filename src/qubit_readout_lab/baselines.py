@@ -138,7 +138,7 @@ def _pooled_direction(
         regularized = (1.0 - shrinkage) * covariance
         regularized += (shrinkage * scale + floor) * np.eye(features.shape[1])
     direction = np.linalg.solve(regularized, mu1 - mu0)
-    bias = -0.5 * float(direction @ (mu0 + mu1))
+    bias = -0.5 * float(np.einsum("i,i->", direction, mu0 + mu1))
     return direction, bias, {
         "covariance_estimator": "pooled_within_class_unbiased_when_n_gt_2",
         "shrinkage_target": "trace_covariance_over_dimension_times_identity",
@@ -193,7 +193,7 @@ def fit_matched_filter(X_fit: Any, y_fit: Any) -> LinearReadout:
     X, y = _fit_data(X_fit, y_fit)
     mu0, mu1 = _class_means(X.reshape(len(X), -1), y)
     direction = mu1 - mu0
-    bias = -0.5 * float(direction @ (mu0 + mu1))
+    bias = -0.5 * float(np.einsum("i,i->", direction, mu0 + mu1))
     meta = _metadata("matched_filter", {"n_time": int(X.shape[1])}, y, direction.size)
     return LinearReadout(direction.reshape(X.shape[1], 2), bias, meta)
 

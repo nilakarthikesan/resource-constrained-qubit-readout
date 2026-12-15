@@ -49,6 +49,39 @@ class TestBaselineControls(unittest.TestCase):
         self.assertLess(abs(balanced_error(mf, X_test, y_test) - balanced_error(lda, X_test, y_test)), 0.02)
         self.assertLess(balanced_error(mf, X_test, y_test), 0.35)
 
+    def test_large_offset_500_sample_fits_keep_midpoint_score_symmetry(self):
+        # A full-length synthetic arithmetic control: large common offsets make
+        # the fitted intercept substantial, while paired dyadic residuals keep
+        # the true fitted means exact. No experimental/test dataset is read.
+        rng = np.random.default_rng(63)
+        residuals = rng.integers(-4, 5, size=(8, 500, 2)) / 16.0
+        residuals = np.concatenate([residuals, -residuals])
+        mu0 = np.broadcast_to([1e6, 2e6], (500, 2)).copy()
+        mu0 += np.arange(500)[:, None] / 4.0
+        mu1 = mu0 + [0.25, 0.125]
+        X_fit = np.concatenate([mu0 + residuals, mu1 + residuals])
+        y_fit = np.repeat([0, 1], len(residuals))
+        means = np.stack([mu0, mu1])
+        midpoint = ((mu0 + mu1) / 2.0)[None, :, :]
+        models = [
+            fit_matched_filter(X_fit, y_fit),
+            fit_boxcar(X_fit, y_fit),
+            fit_lda(X_fit, y_fit, n_bins=32, shrinkage=0.1),
+            fit_lda(X_fit, y_fit, n_bins=None, shrinkage=0.1),
+        ]
+        for model in models:
+            with self.subTest(method=model.metadata["method"], features=model.metadata["fit"]["n_features"]):
+                scores = model.decision_function(means)
+                self.assertTrue(np.all(np.isfinite(scores)))
+                self.assertTrue(np.isfinite(model.bias))
+                self.assertGreater(abs(model.bias), 1e6)
+                self.assertLess(scores[0], 0)
+                self.assertGreater(scores[1], 0)
+                # Allow cancellation error relative to the large intercept.
+                np.testing.assert_allclose(scores[0], -scores[1], rtol=1e-6, atol=1e-3)
+                self.assertLess(abs(model.decision_function(midpoint)[0]), 1e-3)
+                np.testing.assert_array_equal(model.predict(means), [0, 1])
+
     def test_covariance_direction_rejects_correlated_common_mode_noise(self):
         # The state displacement is along I; large shared I/Q noise makes a
         # mean-difference filter unreliable. Covariance discrimination can
